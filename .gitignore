@@ -4,3 +4,9 @@ dist
 .env.local
 .DS_Store
 supabase/.temp
+.env.*
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

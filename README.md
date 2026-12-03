@@ -1,34 +1,80 @@
 # ProposalPro AI
 
-An editorial, high-craft AI Proposal SaaS platform built with **React**, **TypeScript**, **Tailwind CSS v4**, and a complete **Supabase** backend (Postgres + Row Level Security + Auth + Realtime + Token-Gated Client Portal RPCs + Deno Edge Function for AI generation).
+ProposalPro AI helps teams create, manage, and share polished client proposals. The app combines a React and TypeScript workspace with optional Supabase services and an Express-compatible Node API.
 
-## Features
-- **Marketing Landing Page & Live AI Brief Sandbox** (`/`)
-- **Split-Screen Auth & Magic Link Sign-In** (`/auth`) with optional browser-based Supabase connector
-- **AI Proposal Synthesizer & Studio** (`/app/new` & `/app/proposals/:id`): Generates tailored executive summaries, problem statements, proposed solutions, deliverables, milestone timelines, and itemized pricing tiers from a brief, plus inline **"Polish with AI"** section rewriting, custom brand accents, Markdown export, and Print/PDF support.
-- **Public Client Portal & Draw/Type E-Signature** (`/p/:shareToken`): Token-gated view where clients can toggle optional line items, leave notes/PO references, download PDFs, and draw or type their electronic acceptance signature.
-- **Realtime Pipeline Dashboard, Templates Library, Clients CRM & Workspace Settings**.
-- **Seamless Local Demo Mode**: Works immediately out of the box even before Supabase keys are added.
+## What it includes
 
-## Connecting Your Live Supabase Backend & API Keys
+- Proposal workspace with a dashboard, proposal editor, templates, client list, and settings
+- AI-assisted proposal generation and section rewriting, with provider keys configured in workspace settings or environment variables
+- Shareable client portal at `/p/:shareToken`, including proposal review and acceptance flows
+- Supabase authentication, database migrations, and an Edge Function for proposal generation
+- Local demo data for exploring the app without connecting a Supabase project
 
-1. **Create a Supabase Project** at [supabase.com](https://supabase.com).
-2. **Apply Database Schema & Seed Templates** in the Supabase SQL Editor (in order):
+## Technology
+
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Supabase · Node.js
+
+## Requirements
+
+- Node.js 18 or newer
+- npm
+- (Optional) A Supabase project for hosted authentication and database features
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Vite prints the local development URL when it starts. To run the backend API in a second terminal:
+
+```bash
+npm run server
+```
+
+The API listens on `http://127.0.0.1:8787`; Vite is configured to proxy `/api` requests to it. Run the backend API checks with:
+
+```bash
+npm run test:api
+```
+
+Create a production build with `npm run build`. The generated site is written to `dist/`.
+
+## Optional Supabase setup
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Apply these migrations in order using the Supabase SQL Editor:
    - `supabase/migrations/001_initial_schema.sql`
    - `supabase/migrations/002_realtime_and_portal_enhancements.sql`
    - `supabase/migrations/003_business_proposals_and_api_keys.sql`
-   - Optionally `supabase/seed.sql` to populate starter business proposal templates.
-3. **Configure Frontend Environment & AI API Keys**:
-   - Either copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (and optional `VITE_GEMINI_API_KEY` / `VITE_OPENAI_API_KEY`), **or** enter your Supabase and Gemini/OpenAI API keys directly in `/app/settings`.
-4. **Deploy the AI Edge Function** (supports both Supabase JWT and Workspace `x-api-key` auth):
+3. Optionally run `supabase/seed.sql` to add starter templates.
+4. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. AI provider keys can be configured in workspace settings; for hosted Edge Function use, store them as Supabase secrets.
+5. Deploy the proposal generation function when needed:
+
    ```bash
    supabase functions deploy generate-proposal
    supabase secrets set GEMINI_API_KEY=your_gemini_api_key
    ```
-5. **Run Locally (Frontend + Backend + API Tests)**:
-   ```bash
-   npm install
-   npm run server     # Starts backend API on http://127.0.0.1:8787
-   npm run dev        # Starts Vite frontend (proxies /api to backend)
-   npm run test:api   # Runs automated backend API test suite
-   ```
+
+Keep `.env` and service-role or provider secrets private. Never put privileged keys in browser-exposed `VITE_` variables.
+
+## Project layout
+
+```text
+backend/                 Node API and API checks
+src/                     React application
+  components/             Shared interface components
+  contexts/               Authentication state
+  pages/                  Application pages
+  services/               Proposal and AI services
+supabase/
+  functions/               Edge Functions
+  migrations/              Database schema changes
+  seed.sql                 Starter data
+```
+
+## Repository notes
+
+- `npm run dev` starts the frontend; `npm run server` starts the API. There is no `npm start` script currently.
+- Build output (`dist/`), installed packages (`node_modules/`), and local secrets (`.env`) are excluded by `.gitignore`.
