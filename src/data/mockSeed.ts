@@ -1,0 +1,441 @@
+import type { Client, Proposal, ProposalActivity, ProposalTemplate, UserProfile } from '../types/proposal'
+
+export const DEMO_USER_ID = 'demo-user-0001'
+
+export const DEFAULT_PROFILE: UserProfile = {
+  id: DEMO_USER_ID,
+  email: 'alex@atelierdigital.co',
+  full_name: 'Alex Morgan',
+  company_name: 'Atelier Advisory & Digital',
+  role_title: 'Managing Partner',
+  brand_accent: '#4F46E5',
+  default_currency: 'USD',
+  default_terms:
+    '40% deposit upon proposal acceptance, 30% at milestone sign-off, 30% upon final delivery. Net 14 commercial payment terms.',
+}
+
+export const STARTER_TEMPLATES: ProposalTemplate[] = [
+  {
+    id: 'tpl-strategic-partnership',
+    is_public: true,
+    name: 'Strategic B2B Partnership & Revenue Expansion',
+    category: 'Business Strategy',
+    business_category: 'Strategic Partnership',
+    description:
+      'Joint go-to-market charter, co-selling framework, commercial SLA targets, and revenue-share model for enterprise partnerships.',
+    tone: 'executive',
+    estimated_value: 45000,
+    executive_summary:
+      'This business proposal establishes a structured strategic partnership designed to unlock enterprise pipeline across North America and EMEA. By combining joint distribution, co-branded executive enablement, and shared commercial KPIs, both organizations project measurable net-new ARR within 90 days.',
+    problem_statement:
+      'Independent enterprise acquisition cycles require 6+ months of outbound effort and duplicated solution engineering, limiting market velocity in key vertical accounts.',
+    proposed_solution:
+      'We propose a 12-week joint commercial launch combining bundled enterprise offerings, aligned sales incentives, and shared executive governance to accelerate enterprise deal closure.',
+    deliverables: [
+      'Joint Go-To-Market & Co-Selling Charter',
+      'Bundled Commercial Pricing & Margin Schedule',
+      'Sales Enablement Playbook & Executive Pitch Deck',
+      'Shared Pipeline Attribution & Governance Dashboard',
+      '90-Day Joint Account Expansion Plan',
+    ],
+    roi_metrics: [
+      { label: 'Projected Net-New ARR', value: '$420K', detail: 'First 12 months joint pipeline' },
+      { label: 'Sales Cycle Reduction', value: '-35%', detail: 'Via warm partner executive intros' },
+      { label: 'Target Payback Period', value: '3 Months', detail: 'From commercial launch date' },
+    ],
+    timeline: [
+      {
+        phase: 'Phase 1',
+        duration: 'Weeks 1–2',
+        milestone: 'Commercial Charter & Legal Alignment',
+        description: 'Finalize revenue-share structure, territory rules, and SLA terms.',
+      },
+      {
+        phase: 'Phase 2',
+        duration: 'Weeks 3–6',
+        milestone: 'Enablement & Co-Sell Launch',
+        description: 'Train field sales teams, publish joint collateral, and target top 25 accounts.',
+      },
+      {
+        phase: 'Phase 3',
+        duration: 'Weeks 7–12',
+        milestone: 'Pipeline Scaling & QBR',
+        description: 'Execute joint executive briefings and conduct first Quarterly Business Review.',
+      },
+    ],
+    pricing_items: [
+      {
+        id: 'item-1',
+        name: 'Partnership Strategy & Commercial Structuring',
+        description: 'Pricing architecture, partner tiers, and executive governance model',
+        quantity: 1,
+        unit_price: 12000,
+        optional: false,
+        selected: true,
+      },
+      {
+        id: 'item-2',
+        name: 'Co-Selling Enablement & GTM Launch Program',
+        description: 'Sales playbooks, joint collateral, and field team workshops',
+        quantity: 1,
+        unit_price: 18000,
+        optional: false,
+        selected: true,
+      },
+      {
+        id: 'item-3',
+        name: 'Joint Account Pilot & Attribution Operations',
+        description: 'CRM deal-registration setup and top-25 account campaign execution',
+        quantity: 1,
+        unit_price: 15000,
+        optional: false,
+        selected: true,
+      },
+      {
+        id: 'item-4',
+        name: 'Ongoing Quarterly Partner Advisory Retainer',
+        description: 'Monthly pipeline reviews & executive sponsor alignment',
+        quantity: 1,
+        unit_price: 5500,
+        optional: true,
+        selected: false,
+      },
+    ],
+    terms:
+      '40% mobilization deposit upon execution, 30% upon Phase 2 sales enablement launch, 30% at Week 12 QBR sign-off. Net 14 commercial invoice terms.',
+  },
+  {
+    id: 'tpl-ops-consulting',
+    is_public: true,
+    name: 'Enterprise Operations & AI Transformation Proposal',
+    category: 'Consulting & AI',
+    business_category: 'B2B Consulting',
+    description:
+      'End-to-end operating model audit, AI workflow automation, Supabase data backbone, and executive KPI governance.',
+    tone: 'technical',
+    estimated_value: 28500,
+    executive_summary:
+      'Unlock measurable operational leverage by standardizing core revenue workflows and embedding auditable AI automation across client intake, quoting, and reporting. This engagement delivers immediate margin expansion and real-time leadership visibility.',
+    problem_statement:
+      'Manual proposal assembly, fragmented spreadsheets, and disconnected handoffs consume senior team capacity and introduce costly turnaround delays.',
+    proposed_solution:
+      'We will execute a 6-week transformation sprint combining process redesign, Supabase Postgres + Row Level Security architecture, and a domain-tuned AI proposal & quoting workflow.',
+    deliverables: [
+      'Executive operating audit & unit-economics baseline',
+      'Automated AI quoting & business proposal pipeline',
+      'Supabase database schema, Auth & RLS governance',
+      'Real-time leadership KPI & pipeline console',
+      'Department training workshops & SOP runbooks',
+    ],
+    roi_metrics: [
+      { label: 'Projected 12-Mo ROI', value: '4.1x', detail: 'Efficiency & faster deal close' },
+      { label: 'Turnaround Speed', value: '12x Faster', detail: '3 hours reduced to under 15 mins' },
+      { label: 'Hours Reclaimed', value: '24 hrs/wk', detail: 'Across account & ops teams' },
+    ],
+    timeline: [
+      {
+        phase: 'Phase 1',
+        duration: 'Week 1',
+        milestone: 'Operations Audit & KPI Spec',
+        description: 'Stakeholder interviews, bottleneck quantification, and ROI baseline.',
+      },
+      {
+        phase: 'Phase 2',
+        duration: 'Weeks 2–4',
+        milestone: 'Workflow Automation & Data Stack',
+        description: 'Build Supabase backend, AI endpoints, and human-in-the-loop review UI.',
+      },
+      {
+        phase: 'Phase 3',
+        duration: 'Weeks 5–6',
+        milestone: 'Rollout & Team Enablement',
+        description: 'Production cutover, QA sign-off, and leadership training.',
+      },
+    ],
+    pricing_items: [
+      {
+        id: 'item-1',
+        name: 'Operational Audit & Transformation Blueprint',
+        description: 'Workflow mapping, ROI modeling, and system specification',
+        quantity: 1,
+        unit_price: 6500,
+        optional: false,
+        selected: true,
+      },
+      {
+        id: 'item-2',
+        name: 'AI Automation & Supabase Platform Implementation',
+        description: 'Production database, Edge AI integration, and executive portal',
+        quantity: 1,
+        unit_price: 22000,
+        optional: false,
+        selected: true,
+      },
+      {
+        id: 'item-3',
+        name: 'Quarterly Optimization & Governance Retainer',
+        description: 'Ongoing KPI tuning, prompt evaluation, and priority SLA support',
+        quantity: 1,
+        unit_price: 3500,
+        optional: true,
+        selected: false,
+      },
+    ],
+    terms:
+      '50% upon kickoff, 50% upon production benchmark sign-off. All intellectual property and custom workflows transfer 100% upon final settlement.',
+  },
+  {
+    id: 'tpl-commercial-growth',
+    is_public: true,
+    name: 'Commercial Growth & Market Expansion Retainer',
+    category: 'Growth & Marketing',
+    business_category: 'Commercial Retainer',
+    description:
+      'ICP repositioning, enterprise demand generation, flagship web conversion overhaul, and quarterly pipeline targets.',
+    tone: 'bold',
+    estimated_value: 18000,
+    executive_summary:
+      'Your market positioning and buyer journey are your highest-leverage growth engines. We craft unmistakable B2B value propositions paired with an executive digital presence built to convert enterprise decision-makers.',
+    problem_statement:
+      'Generic messaging and inconsistent sales collateral under-communicate commercial ROI, suppressing qualified demo volume and lengthening enterprise sales cycles.',
+    proposed_solution:
+      'Through buyer research, sharp commercial messaging, and high-converting digital touchpoints, we will elevate conversion rates and build repeatable inbound pipeline.',
+    deliverables: [
+      'ICP positioning & enterprise value proposition playbook',
+      'Flagship conversion site & interactive ROI calculator',
+      'Sales deck, one-pagers & proposal template suite',
+      'CRM attribution tracking & pipeline reporting',
+    ],
+    roi_metrics: [
+      { label: 'Conversion Lift', value: '+42%', detail: 'Target qualified demo rate' },
+      { label: 'Pipeline Velocity', value: '1.8x', detail: 'Faster buyer evaluation cycle' },
+      { label: 'Payback Period', value: '60 Days', detail: 'Based on 2 net-new deals' },
+    ],
+    timeline: [
+      {
+        phase: 'Phase 1',
+        duration: 'Week 1',
+        milestone: 'Buyer Interviews & Positioning',
+        description: 'Customer discovery, competitive differentiation, and messaging.',
+      },
+      {
+        phase: 'Phase 2',
+        duration: 'Weeks 2–3',
+        milestone: 'Collateral & Digital Experience',
+        description: 'Design and build conversion assets and executive proposal kit.',
+      },
+      {
+        phase: 'Phase 3',
+        duration: 'Week 4',
+        milestone: 'Launch & Attribution QA',
+        description: 'CRM integration, analytics verification, and campaign launch.',
+      },
+    ],
+    pricing_items: [
+      {
+        id: 'item-1',
+        name: 'Commercial Positioning & Messaging Playbook',
+        description: 'ICP framework, buyer objections guide, and executive copy',
+        quantity: 1,
+        unit_price: 5500,
+        optional: false,
+        selected: true,
+      },
+      {
+        id: 'item-2',
+        name: 'Digital Conversion & Sales Collateral Suite',
+        description: 'Flagship web pages, interactive ROI tools, and proposal kit',
+        quantity: 1,
+        unit_price: 12500,
+        optional: false,
+        selected: true,
+      },
+    ],
+    terms:
+      '50% deposit to lock sprint dates, 50% prior to final launch cutover. Includes two consolidated executive revision cycles per milestone.',
+  },
+]
+
+export const STARTER_CLIENTS: Client[] = [
+  {
+    id: 'cli-1',
+    user_id: DEMO_USER_ID,
+    name: 'Elena Vance',
+    company: 'Veloce Cloud',
+    email: 'elena@velocecloud.io',
+    industry: 'B2B Enterprise SaaS',
+    notes: 'Series A SaaS team expanding enterprise commercial operations and self-serve billing.',
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 12).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3).toISOString(),
+  },
+  {
+    id: 'cli-2',
+    user_id: DEMO_USER_ID,
+    name: 'Marcus Chen',
+    company: 'Northstar Logistics',
+    email: 'm.chen@northstarfreight.com',
+    industry: 'Supply Chain & Logistics',
+    notes: 'Automating 400+ monthly commercial freight RFP quotes and enterprise contracts.',
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 8).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toISOString(),
+  },
+  {
+    id: 'cli-3',
+    user_id: DEMO_USER_ID,
+    name: 'Sofia Lindqvist',
+    company: 'Kinetix Health',
+    email: 'sofia@kinetixhealth.co',
+    industry: 'Digital Health',
+    notes: 'Preparing strategic hospital network rollout & B2B commercial partnership proposal.',
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
+  },
+]
+
+export const STARTER_PROPOSALS: Proposal[] = [
+  {
+    id: 'prop-101',
+    user_id: DEMO_USER_ID,
+    client_id: 'cli-1',
+    share_token: 'veloce-q1-portal',
+    title: 'Enterprise Commercial & Billing Operations Rollout',
+    business_category: 'B2B Consulting',
+    client_name: 'Elena Vance',
+    client_company: 'Veloce Cloud',
+    client_email: 'elena@velocecloud.io',
+    sender_name: 'Alex Morgan',
+    sender_company: 'Atelier Advisory & Digital',
+    status: 'accepted',
+    tone: 'executive',
+    currency: 'USD',
+    total_amount: 32000,
+    valid_until: new Date(Date.now() + 1000 * 60 * 60 * 24 * 21).toISOString().slice(0, 10),
+    executive_summary:
+      'Veloce Cloud is scaling rapidly into mid-market and enterprise accounts. This business proposal outlines a 6-week commercial operations and Supabase portal rollout to eliminate manual seat provisioning, accelerate expansion revenue, and strengthen enterprise governance.',
+    problem_statement:
+      'Enterprise buyers currently rely on email-based seat adjustments and static PDF quotes, creating 4–6 day expansion delays and unnecessary finance overhead.',
+    proposed_solution:
+      'We will design and deploy a role-aware enterprise billing & commercial console powered by Supabase Postgres, Row Level Security, and automated executive reporting.',
+    deliverables: [
+      'Enterprise commercial & seat-management blueprint',
+      'Tokenized React + Tailwind customer portal',
+      'Supabase Postgres schema with strict tenant RLS',
+      'Self-serve upgrade flow & CFO revenue analytics',
+    ],
+    roi_metrics: [
+      { label: 'Projected Annual Impact', value: '+$280K', detail: 'Faster expansion conversions' },
+      { label: 'Billing Ops Time Saved', value: '22 hrs/wk', detail: 'Eliminated manual invoicing' },
+      { label: 'Payback Period', value: '2.5 Mos', detail: 'From production rollout' },
+    ],
+    timeline: STARTER_TEMPLATES[1].timeline,
+    pricing_items: [
+      ...STARTER_TEMPLATES[1].pricing_items.slice(0, 2),
+      { ...STARTER_TEMPLATES[1].pricing_items[2], selected: true },
+    ],
+    terms: STARTER_TEMPLATES[1].terms,
+    brand_accent: '#4F46E5',
+    ai_prompt: 'Enterprise billing and commercial operations rollout for Veloce Cloud.',
+    view_count: 7,
+    last_viewed_at: new Date(Date.now() - 1000 * 60 * 60 * 18).toISOString(),
+    accepted_at: new Date(Date.now() - 1000 * 60 * 60 * 16).toISOString(),
+    accepted_by_name: 'Elena Vance',
+    accepted_signature: 'Elena Vance — VP Product, Veloce Cloud',
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 6).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 60 * 16).toISOString(),
+  },
+  {
+    id: 'prop-102',
+    user_id: DEMO_USER_ID,
+    client_id: 'cli-2',
+    share_token: 'northstar-ai-quote',
+    title: 'AI Commercial Freight Quoting & Proposal Copilot',
+    business_category: 'Consulting & AI',
+    client_name: 'Marcus Chen',
+    client_company: 'Northstar Logistics',
+    client_email: 'm.chen@northstarfreight.com',
+    sender_name: 'Alex Morgan',
+    sender_company: 'Atelier Advisory & Digital',
+    status: 'viewed',
+    tone: 'technical',
+    currency: 'USD',
+    total_amount: 28500,
+    valid_until: new Date(Date.now() + 1000 * 60 * 60 * 24 * 14).toISOString().slice(0, 10),
+    executive_summary:
+      'Northstar Logistics handles over 400 custom commercial RFP quote requests each month. We propose deploying a custom AI Proposal & Pricing Copilot backed by Supabase Edge Functions that turns inbound lane specs into client-ready business proposals in under 60 seconds.',
+    problem_statement:
+      'Account executives spend 3+ hours assembling each multi-lane freight proposal manually, causing slower response times than Tier-1 competitors.',
+    proposed_solution:
+      'We will integrate a structured-output AI pipeline with your historical lane margin tables in Supabase Postgres, paired with a live executive review and one-click client e-sign portal.',
+    deliverables: STARTER_TEMPLATES[1].deliverables,
+    roi_metrics: STARTER_TEMPLATES[1].roi_metrics,
+    timeline: STARTER_TEMPLATES[1].timeline,
+    pricing_items: STARTER_TEMPLATES[1].pricing_items,
+    terms: STARTER_TEMPLATES[1].terms,
+    brand_accent: '#0F766E',
+    ai_prompt: 'AI commercial freight quote generator with Supabase Edge Functions and Postgres.',
+    view_count: 3,
+    last_viewed_at: new Date(Date.now() - 1000 * 60 * 42).toISOString(),
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 42).toISOString(),
+  },
+  {
+    id: 'prop-103',
+    user_id: DEMO_USER_ID,
+    client_id: 'cli-3',
+    share_token: 'kinetix-brand-q2',
+    title: 'Kinetix Health Hospital Network Commercial Partnership',
+    business_category: 'Strategic Partnership',
+    client_name: 'Sofia Lindqvist',
+    client_company: 'Kinetix Health',
+    client_email: 'sofia@kinetixhealth.co',
+    sender_name: 'Alex Morgan',
+    sender_company: 'Atelier Advisory & Digital',
+    status: 'sent',
+    tone: 'bold',
+    currency: 'USD',
+    total_amount: 18000,
+    valid_until: new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString().slice(0, 10),
+    executive_summary:
+      'Ahead of Kinetix Health’s Q2 hospital network rollout, this commercial proposal establishes your executive positioning, enterprise procurement kit, and partner onboarding hub built for clinical buyer trust.',
+    problem_statement:
+      'Hospital procurement committees expect rigorous commercial ROI clarity and enterprise polish, which current early-stage collateral under-represents.',
+    proposed_solution: STARTER_TEMPLATES[2].proposed_solution,
+    deliverables: STARTER_TEMPLATES[2].deliverables,
+    roi_metrics: STARTER_TEMPLATES[2].roi_metrics,
+    timeline: STARTER_TEMPLATES[2].timeline,
+    pricing_items: STARTER_TEMPLATES[2].pricing_items,
+    terms: STARTER_TEMPLATES[2].terms,
+    brand_accent: '#4F46E5',
+    ai_prompt: 'Hospital network commercial rollout and partnership proposal for Kinetix Health.',
+    view_count: 0,
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString(),
+  },
+]
+
+export const STARTER_ACTIVITIES: ProposalActivity[] = [
+  {
+    id: 'act-1',
+    proposal_id: 'prop-101',
+    actor_type: 'client',
+    event_type: 'accepted',
+    message: 'Elena Vance accepted and e-signed the business proposal ($32,000).',
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 16).toISOString(),
+  },
+  {
+    id: 'act-2',
+    proposal_id: 'prop-102',
+    actor_type: 'client',
+    event_type: 'viewed',
+    message: 'Marcus Chen opened the shared proposal link (view #3).',
+    created_at: new Date(Date.now() - 1000 * 60 * 42).toISOString(),
+  },
+  {
+    id: 'act-3',
+    proposal_id: 'prop-103',
+    actor_type: 'owner',
+    event_type: 'sent',
+    message: 'Commercial proposal link dispatched to sofia@kinetixhealth.co.',
+    created_at: new Date(Date.now() - 1000 * 60 * 60 * 19).toISOString(),
+  },
+]
